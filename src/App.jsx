@@ -15,6 +15,8 @@ function App() {
   const [invoices, setInvoices] = useState([]);
   const [editingRow, setEditingRow] = useState(null);
 
+  const handleFocus = (e) => e.target.select();
+
   const updateFormField = (field, value) => {
     const numValue = value === "" ? 0 : Number(value);
 
@@ -269,6 +271,7 @@ function App() {
               type="number"
               value={form.qty}
               onChange={(e) => updateFormField("qty", e.target.value)}
+              onFocus={handleFocus}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
@@ -277,6 +280,7 @@ function App() {
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Price</label>
             <input
               type="number"
+              onFocus={handleFocus}
               value={form.price}
               onChange={(e) => updateFormField("price", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -287,6 +291,7 @@ function App() {
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Discount %</label>
             <input
               type="number"
+              onFocus={handleFocus}
               value={form.discountPercent}
               onChange={(e) => updateFormField("discountPercent", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -297,6 +302,7 @@ function App() {
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Discount</label>
             <input
               type="number"
+              onFocus={handleFocus}
               value={form.discount}
               onChange={(e) => updateFormField("discount", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -307,6 +313,7 @@ function App() {
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Tax %</label>
             <input
               type="number"
+              onFocus={handleFocus}
               value={form.taxPercent}
               onChange={(e) => updateFormField("taxPercent", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -320,6 +327,7 @@ function App() {
               value={form.tax}
               onChange={(e) => updateFormField("tax", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              onFocus={handleFocus}
             />
           </div>
 
@@ -330,13 +338,14 @@ function App() {
               value={form.total}
               onChange={(e) => updateFormField("total", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              onFocus={handleFocus}
             />
           </div>
 
           <div className="flex items-end">
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-blue-700 transition-colors"
+              className="w-full bg-blue-600 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-blue-700 transition-colors cursor-pointer"
             >
               + Add Invoice
             </button>
