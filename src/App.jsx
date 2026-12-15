@@ -17,18 +17,20 @@ function App() {
 
   const handleFocus = (e) => e.target.select();
 
+  const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+
   const updateFormField = (field, value) => {
     const numValue = value === "" ? 0 : Number(value);
-
     if (isNaN(numValue)) return;
 
     let newForm = { ...form, [field]: numValue };
 
-    if (field === "qty" || field === "price" || field === "discountPercent" || field === "taxPercent") {
-      const qty = field === "qty" ? numValue : newForm.qty;
-      const price = field === "price" ? numValue : newForm.price;
-      const discountPercent = field === "discountPercent" ? numValue : newForm.discountPercent;
-      const taxPercent = field === "taxPercent" ? numValue : newForm.taxPercent;
+    if (field === "qty" || field === "price") {
+      const qty = clamp(field === "qty" ? numValue : newForm.qty, 0, Infinity);
+      const price = clamp(field === "price" ? numValue : newForm.price, 0, Infinity);
+      const discountPercent = clamp(newForm.discountPercent, 0, 100);
+      const taxPercent = clamp(newForm.taxPercent, 0, 100);
+
       const discount = computeDiscount(qty, price, discountPercent);
       const tax = computeTax(qty, price, discountPercent, taxPercent);
       const total = computeTotal(qty, price, discountPercent, taxPercent);
@@ -44,67 +46,110 @@ function App() {
         total: Number(total.toFixed(2)),
       };
     }
+    else if (field === "discountPercent" || field === "taxPercent") {
+      const qty = clamp(newForm.qty, 0, Infinity);
+      const price = clamp(newForm.price, 0, Infinity);
+      const discountPercent = clamp(
+        field === "discountPercent" ? numValue : newForm.discountPercent,
+        0,
+        100
+      );
+      const taxPercent = clamp(
+        field === "taxPercent" ? numValue : newForm.taxPercent,
+        0,
+        100
+      );
 
-    else if (field === "discount") {
-      const qty = newForm.qty;
-      const price = newForm.price;
-      const subtotal = qty * price;
-
-      if (subtotal > 0) {
-        const newDiscountPercent = (numValue / subtotal) * 100;
-        newForm.discountPercent = Number(newDiscountPercent.toFixed(2));
-      } else {
-        newForm.discountPercent = 0;
-      }
-
-      const discountPercent = newForm.discountPercent;
-      const taxPercent = newForm.taxPercent;
+      const discount = computeDiscount(qty, price, discountPercent);
       const tax = computeTax(qty, price, discountPercent, taxPercent);
       const total = computeTotal(qty, price, discountPercent, taxPercent);
-      newForm.tax = Number(tax.toFixed(2));
-      newForm.total = Number(total.toFixed(2));
+
+      newForm = {
+        ...newForm,
+        qty,
+        price,
+        discountPercent,
+        discount: Number(discount.toFixed(2)),
+        taxPercent,
+        tax: Number(tax.toFixed(2)),
+        total: Number(total.toFixed(2)),
+      };
     }
-
-    else if (field === "tax") {
-      const qty = newForm.qty;
-      const price = newForm.price;
-      const discountPercent = newForm.discountPercent;
+    else if (field === "discount") {
+      const qty = clamp(newForm.qty, 0, Infinity);
+      const price = clamp(newForm.price, 0, Infinity);
       const subtotal = qty * price;
-      const discount = computeDiscount(qty, price, discountPercent);
-      const afterDiscount = subtotal - discount;
-
-      if (afterDiscount > 0) {
-        const newTaxPercent = (numValue / afterDiscount) * 100;
-        newForm.taxPercent = Number(newTaxPercent.toFixed(2));
-      } else {
-        newForm.taxPercent = 0;
+      let discountPercent = 0;
+      if (subtotal > 0) {
+        discountPercent = clamp((numValue / subtotal) * 100, 0, 100);
       }
-
-      const taxPercent = newForm.taxPercent;
+      const discount = (subtotal * discountPercent) / 100;
+      const taxPercent = clamp(newForm.taxPercent, 0, 100);
+      const tax = computeTax(qty, price, discountPercent, taxPercent);
       const total = computeTotal(qty, price, discountPercent, taxPercent);
-      newForm.total = Number(total.toFixed(2));
+
+      newForm = {
+        ...newForm,
+        qty,
+        price,
+        discountPercent: Number(discountPercent.toFixed(2)),
+        discount: Number(discount.toFixed(2)),
+        taxPercent,
+        tax: Number(tax.toFixed(2)),
+        total: Number(total.toFixed(2)),
+      };
     }
-
-    else if (field === "total") {
-      const qty = newForm.qty;
-      const price = newForm.price;
-      const discountPercent = newForm.discountPercent;
+    else if (field === "tax") {
+      const qty = clamp(newForm.qty, 0, Infinity);
+      const price = clamp(newForm.price, 0, Infinity);
+      const discountPercent = clamp(newForm.discountPercent, 0, 100);
       const subtotal = qty * price;
-      const discount = computeDiscount(qty, price, discountPercent);
+      const discount = (subtotal * discountPercent) / 100;
       const afterDiscount = subtotal - discount;
-      const targetTotal = numValue;
-      const taxAmount = targetTotal - afterDiscount;
-
+      let taxPercent = 0;
       if (afterDiscount > 0) {
-        const newTaxPercent = (taxAmount / afterDiscount) * 100;
-        newForm.taxPercent = Number(newTaxPercent.toFixed(2));
-        newForm.tax = Number(taxAmount.toFixed(2));
-      } else {
-        newForm.taxPercent = 0;
-        newForm.tax = 0;
+        taxPercent = clamp((numValue / afterDiscount) * 100, 0, 100);
       }
+      const tax = (afterDiscount * taxPercent) / 100;
+      const total = subtotal - discount + tax;
 
-      newForm.total = Number(targetTotal.toFixed(2));
+      newForm = {
+        ...newForm,
+        qty,
+        price,
+        discountPercent,
+        discount: Number(discount.toFixed(2)),
+        taxPercent: Number(taxPercent.toFixed(2)),
+        tax: Number(tax.toFixed(2)),
+        total: Number(total.toFixed(2)),
+      };
+    }
+    else if (field === "total") {
+      const qty = clamp(newForm.qty, 0, Infinity);
+      const price = clamp(newForm.price, 0, Infinity);
+      const discountPercent = clamp(newForm.discountPercent, 0, 100);
+      const subtotal = qty * price;
+      const discount = (subtotal * discountPercent) / 100;
+      const afterDiscount = subtotal - discount;
+      const targetTotal = Math.max(numValue, 0);
+      const taxAmount = targetTotal - afterDiscount;
+      let taxPercent = 0;
+      if (afterDiscount > 0 && taxAmount > 0) {
+        taxPercent = clamp((taxAmount / afterDiscount) * 100, 0, 100);
+      }
+      const tax = (afterDiscount * taxPercent) / 100;
+      const total = subtotal - discount + tax;
+
+      newForm = {
+        ...newForm,
+        qty,
+        price,
+        discountPercent,
+        discount: Number(discount.toFixed(2)),
+        taxPercent: Number(taxPercent.toFixed(2)),
+        tax: Number(tax.toFixed(2)),
+        total: Number(total.toFixed(2)),
+      };
     }
 
     setForm(newForm);
@@ -112,6 +157,12 @@ function App() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (form.qty <= 0) {
+      window.alert("Quantity must be greater than 0 to create an invoice.");
+      return;
+    }
+
     const newInvoice = { id: Date.now(), ...form };
     setInvoices([newInvoice, ...invoices]);
     setForm({
@@ -125,7 +176,6 @@ function App() {
     });
   };
 
-  // STEP 6: Inline edit — start editing a row
   const startEdit = (invoice) => {
     setEditingRow({ ...invoice });
   };
@@ -137,10 +187,11 @@ function App() {
   const saveEdit = () => {
     if (!editingRow) return;
 
-    const qty = Number(editingRow.qty) || 0;
-    const price = Number(editingRow.price) || 0;
-    const discountPercent = Number(editingRow.discountPercent) || 0;
-    const taxPercent = Number(editingRow.taxPercent) || 0;
+    const qty = clamp(Number(editingRow.qty) || 0, 0, Infinity);
+    const price = clamp(Number(editingRow.price) || 0, 0, Infinity);
+    const discountPercent = clamp(Number(editingRow.discountPercent) || 0, 0, 100);
+    const taxPercent = clamp(Number(editingRow.taxPercent) || 0, 0, 100);
+
     const discount = computeDiscount(qty, price, discountPercent);
     const tax = computeTax(qty, price, discountPercent, taxPercent);
     const total = computeTotal(qty, price, discountPercent, taxPercent);
@@ -169,11 +220,40 @@ function App() {
 
     let newEdit = { ...editingRow, [field]: numValue };
 
-    if (field === "qty" || field === "price" || field === "discountPercent" || field === "taxPercent") {
-      const qty = field === "qty" ? numValue : newEdit.qty;
-      const price = field === "price" ? numValue : newEdit.price;
-      const discountPercent = field === "discountPercent" ? numValue : newEdit.discountPercent;
-      const taxPercent = field === "taxPercent" ? numValue : newEdit.taxPercent;
+    if (field === "qty" || field === "price") {
+      const qty = clamp(field === "qty" ? numValue : newEdit.qty, 0, Infinity);
+      const price = clamp(field === "price" ? numValue : newEdit.price, 0, Infinity);
+      const discountPercent = clamp(newEdit.discountPercent, 0, 100);
+      const taxPercent = clamp(newEdit.taxPercent, 0, 100);
+
+      const discount = computeDiscount(qty, price, discountPercent);
+      const tax = computeTax(qty, price, discountPercent, taxPercent);
+      const total = computeTotal(qty, price, discountPercent, taxPercent);
+
+      newEdit = {
+        ...newEdit,
+        qty,
+        price,
+        discountPercent,
+        discount: Number(discount.toFixed(2)),
+        taxPercent,
+        tax: Number(tax.toFixed(2)),
+        total: Number(total.toFixed(2)),
+      };
+    } else if (field === "discountPercent" || field === "taxPercent") {
+      const qty = clamp(newEdit.qty, 0, Infinity);
+      const price = clamp(newEdit.price, 0, Infinity);
+      const discountPercent = clamp(
+        field === "discountPercent" ? numValue : newEdit.discountPercent,
+        0,
+        100
+      );
+      const taxPercent = clamp(
+        field === "taxPercent" ? numValue : newEdit.taxPercent,
+        0,
+        100
+      );
+
       const discount = computeDiscount(qty, price, discountPercent);
       const tax = computeTax(qty, price, discountPercent, taxPercent);
       const total = computeTotal(qty, price, discountPercent, taxPercent);
@@ -190,62 +270,80 @@ function App() {
       };
     }
     else if (field === "discount") {
-      const qty = newEdit.qty;
-      const price = newEdit.price;
+      const qty = clamp(newEdit.qty, 0, Infinity);
+      const price = clamp(newEdit.price, 0, Infinity);
       const subtotal = qty * price;
-
+      let discountPercent = 0;
       if (subtotal > 0) {
-        const newDiscountPercent = (numValue / subtotal) * 100;
-        newEdit.discountPercent = Number(newDiscountPercent.toFixed(2));
-      } else {
-        newEdit.discountPercent = 0;
+        discountPercent = clamp((numValue / subtotal) * 100, 0, 100);
       }
-
-      const discountPercent = newEdit.discountPercent;
-      const taxPercent = newEdit.taxPercent;
+      const discount = (subtotal * discountPercent) / 100;
+      const taxPercent = clamp(newEdit.taxPercent, 0, 100);
       const tax = computeTax(qty, price, discountPercent, taxPercent);
       const total = computeTotal(qty, price, discountPercent, taxPercent);
-      newEdit.tax = Number(tax.toFixed(2));
-      newEdit.total = Number(total.toFixed(2));
+
+      newEdit = {
+        ...newEdit,
+        qty,
+        price,
+        discountPercent: Number(discountPercent.toFixed(2)),
+        discount: Number(discount.toFixed(2)),
+        taxPercent,
+        tax: Number(tax.toFixed(2)),
+        total: Number(total.toFixed(2)),
+      };
     }
     else if (field === "tax") {
-      const qty = newEdit.qty;
-      const price = newEdit.price;
-      const discountPercent = newEdit.discountPercent;
+      const qty = clamp(newEdit.qty, 0, Infinity);
+      const price = clamp(newEdit.price, 0, Infinity);
+      const discountPercent = clamp(newEdit.discountPercent, 0, 100);
       const subtotal = qty * price;
-      const discount = computeDiscount(qty, price, discountPercent);
+      const discount = (subtotal * discountPercent) / 100;
       const afterDiscount = subtotal - discount;
-
+      let taxPercent = 0;
       if (afterDiscount > 0) {
-        const newTaxPercent = (numValue / afterDiscount) * 100;
-        newEdit.taxPercent = Number(newTaxPercent.toFixed(2));
-      } else {
-        newEdit.taxPercent = 0;
+        taxPercent = clamp((numValue / afterDiscount) * 100, 0, 100);
       }
+      const tax = (afterDiscount * taxPercent) / 100;
+      const total = subtotal - discount + tax;
 
-      const taxPercent = newEdit.taxPercent;
-      const total = computeTotal(qty, price, discountPercent, taxPercent);
-      newEdit.total = Number(total.toFixed(2));
-    } else if (field === "total") {
-      const qty = newEdit.qty;
-      const price = newEdit.price;
-      const discountPercent = newEdit.discountPercent;
+      newEdit = {
+        ...newEdit,
+        qty,
+        price,
+        discountPercent,
+        discount: Number(discount.toFixed(2)),
+        taxPercent: Number(taxPercent.toFixed(2)),
+        tax: Number(tax.toFixed(2)),
+        total: Number(total.toFixed(2)),
+      };
+    }
+    else if (field === "total") {
+      const qty = clamp(newEdit.qty, 0, Infinity);
+      const price = clamp(newEdit.price, 0, Infinity);
+      const discountPercent = clamp(newEdit.discountPercent, 0, 100);
       const subtotal = qty * price;
-      const discount = computeDiscount(qty, price, discountPercent);
+      const discount = (subtotal * discountPercent) / 100;
       const afterDiscount = subtotal - discount;
-      const targetTotal = numValue;
+      const targetTotal = Math.max(numValue, 0);
       const taxAmount = targetTotal - afterDiscount;
-
-      if (afterDiscount > 0) {
-        const newTaxPercent = (taxAmount / afterDiscount) * 100;
-        newEdit.taxPercent = Number(newTaxPercent.toFixed(2));
-        newEdit.tax = Number(taxAmount.toFixed(2));
-      } else {
-        newEdit.taxPercent = 0;
-        newEdit.tax = 0;
+      let taxPercent = 0;
+      if (afterDiscount > 0 && taxAmount > 0) {
+        taxPercent = clamp((taxAmount / afterDiscount) * 100, 0, 100);
       }
+      const tax = (afterDiscount * taxPercent) / 100;
+      const total = subtotal - discount + tax;
 
-      newEdit.total = Number(targetTotal.toFixed(2));
+      newEdit = {
+        ...newEdit,
+        qty,
+        price,
+        discountPercent,
+        discount: Number(discount.toFixed(2)),
+        taxPercent: Number(taxPercent.toFixed(2)),
+        tax: Number(tax.toFixed(2)),
+        total: Number(total.toFixed(2)),
+      };
     }
 
     setEditingRow(newEdit);
@@ -256,9 +354,7 @@ function App() {
       <div className="max-w-5xl mx-auto">
         <div className="mb-6">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Invoicing App</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Create invoices with ease
-          </p>
+          <p className="text-sm text-gray-500 mt-1">Create invoices with ease</p>
         </div>
 
         <form
@@ -369,10 +465,7 @@ function App() {
             <tbody>
               {invoices.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan="8"
-                    className="p-10 text-center text-sm text-gray-500"
-                  >
+                  <td colSpan="8" className="p-10 text-center text-sm text-gray-500">
                     No invoices yet. Create one above.
                   </td>
                 </tr>
@@ -403,9 +496,7 @@ function App() {
                           <input
                             type="number"
                             value={editingRow.discountPercent}
-                            onChange={(e) =>
-                              handleEditField("discountPercent", e.target.value)
-                            }
+                            onChange={(e) => handleEditField("discountPercent", e.target.value)}
                             className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                           />
                         </td>
@@ -421,9 +512,7 @@ function App() {
                           <input
                             type="number"
                             value={editingRow.taxPercent}
-                            onChange={(e) =>
-                              handleEditField("taxPercent", e.target.value)
-                            }
+                            onChange={(e) => handleEditField("taxPercent", e.target.value)}
                             className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                           />
                         </td>
