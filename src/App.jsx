@@ -355,6 +355,7 @@ function App() {
                   colSpan="8"
                   className="p-4 text-center text-gray-500 border"
                 >
+                  No invoices yet. Create one above.
                 </td>
               </tr>
             ) : (
