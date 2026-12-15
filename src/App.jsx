@@ -108,11 +108,26 @@ function App() {
     setForm(newForm);
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const newInvoice = { id: Date.now(), ...form };
+    setInvoices([newInvoice, ...invoices]);
+    setForm({
+      qty: 1,
+      price: 100,
+      discountPercent: 0,
+      discount: 0,
+      taxPercent: 10,
+      tax: 10,
+      total: 110,
+    });
+  };
+
   return (
     <div className="p-6 max-w-5xl mx-auto">
       <h1 className="text-2xl font-bold mb-4">Invoicing App</h1>
 
-      <form className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <form className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" onSubmit={handleSubmit}>
         <div>
           <label className="block text-sm font-medium mb-1">Qty</label>
           <input
@@ -182,7 +197,56 @@ function App() {
             className="w-full border rounded px-2 py-1"
           />
         </div>
+
+        <div className="flex items-end">
+          <button
+            type="submit"
+            className="w-full bg-blue-600 text-white rounded px-3 py-2 hover:bg-blue-700"
+          >
+            + Add Invoice
+          </button>
+        </div>
       </form>
+
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-sm">
+          <thead>
+            <tr className="bg-gray-100 text-left">
+              <th className="p-2 border">Qty</th>
+              <th className="p-2 border">Price</th>
+              <th className="p-2 border">Discount %</th>
+              <th className="p-2 border">Discount</th>
+              <th className="p-2 border">Tax %</th>
+              <th className="p-2 border">Tax</th>
+              <th className="p-2 border">Total Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {invoices.length === 0 ? (
+              <tr>
+                <td
+                  colSpan="7"
+                  className="p-4 text-center text-gray-500 border"
+                >
+                  No invoices yet. Create one above.
+                </td>
+              </tr>
+            ) : (
+              invoices.map((inv) => (
+                <tr key={inv.id}>
+                  <td className="p-2 border">{inv.qty}</td>
+                  <td className="p-2 border">{inv.price}</td>
+                  <td className="p-2 border">{inv.discountPercent}%</td>
+                  <td className="p-2 border">{inv.discount}</td>
+                  <td className="p-2 border">{inv.taxPercent}%</td>
+                  <td className="p-2 border">{inv.tax}</td>
+                  <td className="p-2 border font-semibold">{inv.total}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
