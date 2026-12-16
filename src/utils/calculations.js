@@ -61,9 +61,12 @@ export function applyEdit(invoice, field, value) {
         taxPercent = afterDiscount > 0 ? clamp((numValue / afterDiscount) * 100, 0, 100) : 0;
         return { ...buildInvoice(invoice, qty, price, discountPercent, taxPercent), taxPercent: round2(taxPercent) };
     } else if (field === "total") {
-        const taxAmount = Math.max(numValue, 0) - afterDiscount;
-        taxPercent = afterDiscount > 0 && taxAmount > 0 ? clamp((taxAmount / afterDiscount) * 100, 0, 100) : 0;
-        return { ...buildInvoice(invoice, qty, price, discountPercent, taxPercent), taxPercent: round2(taxPercent) };
+        const targetTotal = Math.max(numValue, 0);
+        const multiplier = qty * (1 - discountPercent / 100) * (1 + taxPercent / 100);
+        if (multiplier > 0) {
+            price = targetTotal / multiplier;
+            return { ...buildInvoice(invoice, qty, price, discountPercent, taxPercent), price: round2(price), total: round2(targetTotal) };
+        }
     }
 
     return buildInvoice(invoice, qty, price, discountPercent, taxPercent);
