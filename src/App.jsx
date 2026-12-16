@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { applyEdit, round2, computeDiscount, computeTax, computeTotal } from "./utils/calculations";
+import { applyEdit, round2 } from "./utils/calculations";
 
 function App() {
   const [form, setForm] = useState({
@@ -16,8 +16,6 @@ function App() {
   const [editingRow, setEditingRow] = useState(null);
 
   const handleFocus = (e) => e.target.select();
-
-  const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
   const updateFormField = (field, value) => {
     setForm(applyEdit(form, field, value));
@@ -54,30 +52,7 @@ function App() {
 
   const saveEdit = () => {
     if (!editingRow) return;
-
-    const qty = clamp(Number(editingRow.qty) || 0, 0, Infinity);
-    const price = clamp(Number(editingRow.price) || 0, 0, Infinity);
-    const discountPercent = clamp(Number(editingRow.discountPercent) || 0, 0, 100);
-    const taxPercent = clamp(Number(editingRow.taxPercent) || 0, 0, 100);
-
-    const discount = computeDiscount(qty, price, discountPercent);
-    const tax = computeTax(qty, price, discountPercent, taxPercent);
-    const total = computeTotal(qty, price, discountPercent, taxPercent);
-
-    const updatedInvoice = {
-      id: editingRow.id,
-      qty,
-      price,
-      discountPercent,
-      discount: Number(discount.toFixed(2)),
-      taxPercent,
-      tax: Number(tax.toFixed(2)),
-      total: Number(total.toFixed(2)),
-    };
-
-    setInvoices(
-      invoices.map((inv) => (inv.id === updatedInvoice.id ? updatedInvoice : inv))
-    );
+    setInvoices(invoices.map((inv) => (inv.id === editingRow.id ? editingRow : inv)));
     setEditingRow(null);
   };
 
