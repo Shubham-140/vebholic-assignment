@@ -1,4 +1,6 @@
+import NumberField from "./NumberField";
 import { round2 } from "../utils/calculations";
+import { FIELDS } from "../utils/fields";
 
 function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, onCancel }) {
   return (
@@ -6,13 +8,11 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="bg-gray-50 text-left border-b border-gray-200">
-            <th className="p-3 text-xs font-semibold text-gray-600 uppercase tracking-wide whitespace-nowrap">Qty</th>
-            <th className="p-3 text-xs font-semibold text-gray-600 uppercase tracking-wide whitespace-nowrap">Price</th>
-            <th className="p-3 text-xs font-semibold text-gray-600 uppercase tracking-wide whitespace-nowrap">Discount %</th>
-            <th className="p-3 text-xs font-semibold text-gray-600 uppercase tracking-wide whitespace-nowrap">Discount</th>
-            <th className="p-3 text-xs font-semibold text-gray-600 uppercase tracking-wide whitespace-nowrap">Tax %</th>
-            <th className="p-3 text-xs font-semibold text-gray-600 uppercase tracking-wide whitespace-nowrap">Tax</th>
-            <th className="p-3 text-xs font-semibold text-gray-600 uppercase tracking-wide whitespace-nowrap">Total Price</th>
+            {FIELDS.map((field) => (
+              <th key={field.key} className="p-3 text-xs font-semibold text-gray-600 uppercase tracking-wide whitespace-nowrap">
+                {field.label}
+              </th>
+            ))}
             <th className="p-3 text-xs font-semibold text-gray-600 uppercase tracking-wide whitespace-nowrap w-32">Actions</th>
           </tr>
         </thead>
@@ -30,62 +30,18 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
               if (isEditing) {
                 return (
                   <tr key={inv.id}>
-                    <td className="p-3 border-b border-gray-100">
-                      <input
-                        type="number"
-                        value={round2(editingRow.qty)}
-                        onChange={(e) => onEditField("qty", e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </td>
-                    <td className="p-3 border-b border-gray-100">
-                      <input
-                        type="number"
-                        value={round2(editingRow.price)}
-                        onChange={(e) => onEditField("price", e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </td>
-                    <td className="p-3 border-b border-gray-100">
-                      <input
-                        type="number"
-                        value={round2(editingRow.discountPercent)}
-                        onChange={(e) => onEditField("discountPercent", e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </td>
-                    <td className="p-3 border-b border-gray-100">
-                      <input
-                        type="number"
-                        value={round2(editingRow.discount)}
-                        onChange={(e) => onEditField("discount", e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </td>
-                    <td className="p-3 border-b border-gray-100">
-                      <input
-                        type="number"
-                        value={round2(editingRow.taxPercent)}
-                        onChange={(e) => onEditField("taxPercent", e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </td>
-                    <td className="p-3 border-b border-gray-100">
-                      <input
-                        type="number"
-                        value={round2(editingRow.tax)}
-                        onChange={(e) => onEditField("tax", e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </td>
-                    <td className="p-3 border-b border-gray-100">
-                      <input
-                        type="number"
-                        value={round2(editingRow.total)}
-                        onChange={(e) => onEditField("total", e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </td>
+                    {FIELDS.map((field) => (
+                      <td key={field.key} className="p-3 border-b border-gray-100">
+                        <NumberField
+                          id={`row-${inv.id}-${field.key}`}
+                          label={field.label}
+                          hideLabel
+                          compact
+                          value={editingRow[field.key]}
+                          onChange={(value) => onEditField(field.key, value)}
+                        />
+                      </td>
+                    ))}
                     <td className="p-3 border-b border-gray-100">
                       <div className="flex gap-1.5">
                         <button
@@ -108,13 +64,15 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
 
               return (
                 <tr key={inv.id} className="border-b border-gray-100 last:border-0 hover:bg-gray-50">
-                  <td className="p-3 text-gray-700">{round2(inv.qty)}</td>
-                  <td className="p-3 text-gray-700">{round2(inv.price)}</td>
-                  <td className="p-3 text-gray-700">{round2(inv.discountPercent)}%</td>
-                  <td className="p-3 text-gray-700">{round2(inv.discount)}</td>
-                  <td className="p-3 text-gray-700">{round2(inv.taxPercent)}%</td>
-                  <td className="p-3 text-gray-700">{round2(inv.tax)}</td>
-                  <td className="p-3 font-semibold text-gray-900">{round2(inv.total)}</td>
+                  {FIELDS.map((field) => (
+                    <td
+                      key={field.key}
+                      className={field.key === "total" ? "p-3 font-semibold text-gray-900" : "p-3 text-gray-700"}
+                    >
+                      {round2(inv[field.key])}
+                      {field.isPercent && "%"}
+                    </td>
+                  ))}
                   <td className="p-3">
                     <button
                       onClick={() => onStartEdit(inv)}
