@@ -19,7 +19,7 @@ export function computeTotal(qty, price, discountPercent, taxPercent) { // total
 }
 
 const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
-const round2 = (n) => Number(n.toFixed(2));
+export const round2 = (n) => Number(n.toFixed(2));
 
 function buildInvoice(invoice, qty, price, discountPercent, taxPercent) {
     return {
@@ -27,10 +27,10 @@ function buildInvoice(invoice, qty, price, discountPercent, taxPercent) {
         qty,
         price,
         discountPercent,
-        discount: round2(computeDiscount(qty, price, discountPercent)),
+        discount: computeDiscount(qty, price, discountPercent),
         taxPercent,
-        tax: round2(computeTax(qty, price, discountPercent, taxPercent)),
-        total: round2(computeTotal(qty, price, discountPercent, taxPercent)),
+        tax: computeTax(qty, price, discountPercent, taxPercent),
+        total: computeTotal(qty, price, discountPercent, taxPercent),
     };
 }
 
@@ -56,16 +56,16 @@ export function applyEdit(invoice, field, value) {
         taxPercent = clamp(numValue, 0, 100);
     } else if (field === "discount") {
         discountPercent = subtotal > 0 ? clamp((numValue / subtotal) * 100, 0, 100) : 0;
-        return { ...buildInvoice(invoice, qty, price, discountPercent, taxPercent), discountPercent: round2(discountPercent) };
+        return buildInvoice(invoice, qty, price, discountPercent, taxPercent);
     } else if (field === "tax") {
         taxPercent = afterDiscount > 0 ? clamp((numValue / afterDiscount) * 100, 0, 100) : 0;
-        return { ...buildInvoice(invoice, qty, price, discountPercent, taxPercent), taxPercent: round2(taxPercent) };
+        return buildInvoice(invoice, qty, price, discountPercent, taxPercent);
     } else if (field === "total") {
         const targetTotal = Math.max(numValue, 0);
         const multiplier = qty * (1 - discountPercent / 100) * (1 + taxPercent / 100);
         if (multiplier > 0) {
             price = targetTotal / multiplier;
-            return { ...buildInvoice(invoice, qty, price, discountPercent, taxPercent), price: round2(price), total: round2(targetTotal) };
+            return { ...buildInvoice(invoice, qty, price, discountPercent, taxPercent), total: targetTotal };
         }
     }
 

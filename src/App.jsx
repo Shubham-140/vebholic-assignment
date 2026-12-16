@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { applyEdit, computeDiscount, computeTax, computeTotal } from "./utils/calculations";
+import { applyEdit, round2, computeDiscount, computeTax, computeTotal } from "./utils/calculations";
 
 function App() {
   const [form, setForm] = useState({
@@ -102,7 +102,7 @@ function App() {
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Qty</label>
             <input
               type="number"
-              value={form.qty}
+              value={round2(form.qty)}
               onChange={(e) => updateFormField("qty", e.target.value)}
               onFocus={handleFocus}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -114,7 +114,7 @@ function App() {
             <input
               type="number"
               onFocus={handleFocus}
-              value={form.price}
+              value={round2(form.price)}
               onChange={(e) => updateFormField("price", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
@@ -125,7 +125,7 @@ function App() {
             <input
               type="number"
               onFocus={handleFocus}
-              value={form.discountPercent}
+              value={round2(form.discountPercent)}
               onChange={(e) => updateFormField("discountPercent", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
@@ -136,7 +136,7 @@ function App() {
             <input
               type="number"
               onFocus={handleFocus}
-              value={form.discount}
+              value={round2(form.discount)}
               onChange={(e) => updateFormField("discount", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
@@ -147,7 +147,7 @@ function App() {
             <input
               type="number"
               onFocus={handleFocus}
-              value={form.taxPercent}
+              value={round2(form.taxPercent)}
               onChange={(e) => updateFormField("taxPercent", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
@@ -157,7 +157,7 @@ function App() {
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Tax</label>
             <input
               type="number"
-              value={form.tax}
+              value={round2(form.tax)}
               onChange={(e) => updateFormField("tax", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               onFocus={handleFocus}
@@ -168,7 +168,7 @@ function App() {
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5">Total Price</label>
             <input
               type="number"
-              value={form.total}
+              value={round2(form.total)}
               onChange={(e) => updateFormField("total", e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               onFocus={handleFocus}
@@ -216,7 +216,7 @@ function App() {
                         <td className="p-3 border-b border-gray-100">
                           <input
                             type="number"
-                            value={editingRow.qty}
+                            value={round2(editingRow.qty)}
                             onChange={(e) => handleEditField("qty", e.target.value)}
                             className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                           />
@@ -224,7 +224,7 @@ function App() {
                         <td className="p-3 border-b border-gray-100">
                           <input
                             type="number"
-                            value={editingRow.price}
+                            value={round2(editingRow.price)}
                             onChange={(e) => handleEditField("price", e.target.value)}
                             className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                           />
@@ -232,7 +232,7 @@ function App() {
                         <td className="p-3 border-b border-gray-100">
                           <input
                             type="number"
-                            value={editingRow.discountPercent}
+                            value={round2(editingRow.discountPercent)}
                             onChange={(e) => handleEditField("discountPercent", e.target.value)}
                             className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                           />
@@ -240,7 +240,7 @@ function App() {
                         <td className="p-3 border-b border-gray-100">
                           <input
                             type="number"
-                            value={editingRow.discount}
+                            value={round2(editingRow.discount)}
                             onChange={(e) => handleEditField("discount", e.target.value)}
                             className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                           />
@@ -248,7 +248,7 @@ function App() {
                         <td className="p-3 border-b border-gray-100">
                           <input
                             type="number"
-                            value={editingRow.taxPercent}
+                            value={round2(editingRow.taxPercent)}
                             onChange={(e) => handleEditField("taxPercent", e.target.value)}
                             className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                           />
@@ -256,7 +256,7 @@ function App() {
                         <td className="p-3 border-b border-gray-100">
                           <input
                             type="number"
-                            value={editingRow.tax}
+                            value={round2(editingRow.tax)}
                             onChange={(e) => handleEditField("tax", e.target.value)}
                             className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                           />
@@ -264,7 +264,7 @@ function App() {
                         <td className="p-3 border-b border-gray-100">
                           <input
                             type="number"
-                            value={editingRow.total}
+                            value={round2(editingRow.total)}
                             onChange={(e) => handleEditField("total", e.target.value)}
                             className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                           />
@@ -291,13 +291,13 @@ function App() {
 
                   return (
                     <tr key={inv.id} className="border-b border-gray-100 last:border-0 hover:bg-gray-50">
-                      <td className="p-3 text-gray-700">{inv.qty}</td>
-                      <td className="p-3 text-gray-700">{inv.price}</td>
-                      <td className="p-3 text-gray-700">{inv.discountPercent}%</td>
-                      <td className="p-3 text-gray-700">{inv.discount}</td>
-                      <td className="p-3 text-gray-700">{inv.taxPercent}%</td>
-                      <td className="p-3 text-gray-700">{inv.tax}</td>
-                      <td className="p-3 font-semibold text-gray-900">{inv.total}</td>
+                      <td className="p-3 text-gray-700">{round2(inv.qty)}</td>
+                      <td className="p-3 text-gray-700">{round2(inv.price)}</td>
+                      <td className="p-3 text-gray-700">{round2(inv.discountPercent)}%</td>
+                      <td className="p-3 text-gray-700">{round2(inv.discount)}</td>
+                      <td className="p-3 text-gray-700">{round2(inv.taxPercent)}%</td>
+                      <td className="p-3 text-gray-700">{round2(inv.tax)}</td>
+                      <td className="p-3 font-semibold text-gray-900">{round2(inv.total)}</td>
                       <td className="p-3">
                         <button
                           onClick={() => startEdit(inv)}
