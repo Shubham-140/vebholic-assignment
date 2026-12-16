@@ -21,6 +21,9 @@ export function computeTotal(qty, price, discountPercent, taxPercent) { // total
 const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 export const round2 = (n) => Number(n.toFixed(2));
 
+const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
+export const formatCurrency = (n) => currency.format(round2(n));
+
 function buildInvoice(invoice, qty, price, discountPercent, taxPercent) {
     return {
         ...invoice,
