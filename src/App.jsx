@@ -1,7 +1,9 @@
 import { useState } from "react";
 import InvoiceForm from "./components/InvoiceForm";
 import InvoiceTable from "./components/InvoiceTable";
+import Toaster from "./components/Toaster";
 import { applyEdit, formatCurrency } from "./utils/calculations";
+import { showToast } from "./utils/toast";
 
 function App() {
   const [form, setForm] = useState({
@@ -28,6 +30,7 @@ function App() {
 
     const newInvoice = { id: Date.now(), ...form };
     setInvoices([newInvoice, ...invoices]);
+    showToast(`Invoice of ${formatCurrency(newInvoice.total)} added`);
     setForm({
       qty: 1,
       price: 100,
@@ -45,17 +48,21 @@ function App() {
 
   const cancelEdit = () => {
     setEditingRow(null);
+    showToast("Changes discarded", "info");
   };
 
   const saveEdit = () => {
     if (!editingRow) return;
     setInvoices(invoices.map((inv) => (inv.id === editingRow.id ? editingRow : inv)));
     setEditingRow(null);
+    showToast(`Invoice updated to ${formatCurrency(editingRow.total)}`);
   };
 
   const deleteInvoice = (id) => {
+    const invoice = invoices.find((inv) => inv.id === id);
     setInvoices(invoices.filter((inv) => inv.id !== id));
     if (editingRow && editingRow.id === id) setEditingRow(null);
+    showToast(`Invoice of ${formatCurrency(invoice.total)} deleted`, "danger");
   };
 
   const handleEditField = (field, value) => {
@@ -100,6 +107,8 @@ function App() {
           onDelete={deleteInvoice}
         />
       </main>
+
+      <Toaster />
     </div>
   );
 }
