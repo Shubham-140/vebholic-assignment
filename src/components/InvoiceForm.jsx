@@ -1,29 +1,78 @@
 import NumberField from "./NumberField";
-import { FIELDS } from "../utils/fields";
+import { formatCurrency } from "../utils/calculations";
+import { FIELD_GROUPS, getField } from "../utils/fields";
 
 function InvoiceForm({ form, onFieldChange, onSubmit }) {
+  const renderField = (key, extraProps = {}) => {
+    const field = getField(key);
+    return (
+      <NumberField
+        key={key}
+        id={`form-${key}`}
+        label={field.label}
+        prefix={field.prefix}
+        suffix={field.suffix}
+        value={form[key]}
+        onChange={(value) => onFieldChange(key, value)}
+        {...extraProps}
+      />
+    );
+  };
+
   return (
     <form
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 bg-white p-5 sm:p-6 rounded-xl shadow-sm border border-gray-200"
       onSubmit={onSubmit}
+      className="mb-6 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200"
     >
-      {FIELDS.map((field) => (
-        <NumberField
-          key={field.key}
-          id={`form-${field.key}`}
-          label={field.label}
-          value={form[field.key]}
-          onChange={(value) => onFieldChange(field.key, value)}
-        />
-      ))}
+      <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
+        <h2 className="text-base font-semibold text-slate-900">New invoice</h2>
+        <p className="mt-0.5 text-sm text-slate-500">
+          Every field is editable. Related values update as you type.
+        </p>
+      </div>
 
-      <div className="flex items-end">
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-blue-700 transition-colors cursor-pointer"
-        >
-          + Add Invoice
-        </button>
+      <div className="grid lg:grid-cols-[1fr_300px]">
+        <div className="grid gap-px bg-slate-100 sm:grid-cols-3">
+          {FIELD_GROUPS.map((group) => (
+            <fieldset key={group.title} className="bg-white px-5 py-5 sm:px-6">
+              <legend className="sr-only">{group.title}</legend>
+              <p className="text-sm font-semibold text-slate-800">{group.title}</p>
+              <p className="mb-4 text-xs text-slate-400">{group.hint}</p>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-1 xl:grid-cols-2">
+                {group.keys.map((key) => renderField(key))}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-4 border-t border-slate-100 bg-slate-50/70 px-5 py-5 sm:px-6 lg:border-t-0 lg:border-l">
+          <dl className="space-y-2 text-sm text-slate-500">
+            <div className="flex justify-between">
+              <dt>Subtotal</dt>
+              <dd className="tabular-nums">{formatCurrency(form.qty * form.price)}</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt>Discount</dt>
+              <dd className="tabular-nums text-emerald-600">− {formatCurrency(form.discount)}</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt>Tax</dt>
+              <dd className="tabular-nums">+ {formatCurrency(form.tax)}</dd>
+            </div>
+          </dl>
+
+          {renderField("total", { emphasis: true })}
+
+          <button
+            type="submit"
+            className="mt-auto flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98]"
+          >
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-4">
+              <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
+            </svg>
+            Add invoice
+          </button>
+        </div>
       </div>
     </form>
   );

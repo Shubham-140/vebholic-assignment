@@ -1,22 +1,45 @@
 import { round2 } from "../utils/calculations";
 
-function NumberField({ id, label, value, onChange, compact = false, hideLabel = false }) {
+function NumberField({
+  id,
+  label,
+  value,
+  onChange,
+  prefix,
+  suffix,
+  compact = false,
+  hideLabel = false,
+  emphasis = false,
+}) {
   return (
-    <div>
+    <div className="min-w-0">
       <label
         htmlFor={id}
-        className={hideLabel ? "sr-only" : "block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1.5"}
+        className={hideLabel ? "sr-only" : "mb-1.5 block text-xs font-medium text-slate-500"}
       >
         {label}
       </label>
-      <input
-        id={id}
-        type="number"
-        value={round2(value)}
-        onChange={(e) => onChange(e.target.value)}
-        onFocus={(e) => e.target.select()}
-        className={`w-full border border-gray-300 rounded-lg ${compact ? "px-2 py-1.5" : "px-3 py-2"} text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
-      />
+      <div
+        className={`flex items-center rounded-lg bg-white ring-1 transition-shadow duration-150 focus-within:ring-2 focus-within:ring-indigo-500 ${
+          emphasis ? "ring-indigo-200" : "ring-slate-200 hover:ring-slate-300"
+        } ${compact ? "h-9" : "h-10"}`}
+      >
+        {prefix && <span className="pl-3 text-sm text-slate-400 select-none">{prefix}</span>}
+        <input
+          id={id}
+          type="number"
+          inputMode="decimal"
+          min="0"
+          step="any"
+          value={round2(value)}
+          onChange={(e) => onChange(e.target.value)}
+          onFocus={(e) => e.target.select()}
+          className={`w-full min-w-0 bg-transparent text-slate-900 tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${
+            prefix ? "pl-1.5" : "pl-3"
+          } ${suffix ? "pr-1" : "pr-3"} ${compact ? "text-sm" : "text-[15px]"} ${emphasis ? "font-semibold" : ""}`}
+        />
+        {suffix && <span className="pr-3 text-sm text-slate-400 select-none">{suffix}</span>}
+      </div>
     </div>
   );
 }

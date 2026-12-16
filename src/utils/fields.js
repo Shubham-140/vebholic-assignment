@@ -1,9 +1,17 @@
 export const FIELDS = [
   { key: "qty", label: "Qty" },
-  { key: "price", label: "Price" },
-  { key: "discountPercent", label: "Discount %", isPercent: true },
-  { key: "discount", label: "Discount" },
-  { key: "taxPercent", label: "Tax %", isPercent: true },
-  { key: "tax", label: "Tax" },
-  { key: "total", label: "Total Price" },
+  { key: "price", label: "Price", prefix: "₹" },
+  { key: "discountPercent", label: "Discount %", suffix: "%", isPercent: true },
+  { key: "discount", label: "Discount", prefix: "₹" },
+  { key: "taxPercent", label: "Tax %", suffix: "%", isPercent: true },
+  { key: "tax", label: "Tax", prefix: "₹" },
+  { key: "total", label: "Total Price", prefix: "₹" },
 ];
+
+export const FIELD_GROUPS = [
+  { title: "Item", hint: "Quantity and unit price", keys: ["qty", "price"] },
+  { title: "Discount", hint: "Edit the % or the amount", keys: ["discountPercent", "discount"] },
+  { title: "Tax", hint: "Applied after discount", keys: ["taxPercent", "tax"] },
+];
+
+export const getField = (key) => FIELDS.find((field) => field.key === key);
