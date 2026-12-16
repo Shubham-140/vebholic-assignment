@@ -3,7 +3,7 @@ import { dismissToast, getToasts, subscribeToasts } from "../utils/toast";
 
 const STYLES = {
   success: {
-    icon: "bg-emerald-50 text-emerald-600",
+    icon: "bg-emerald-50 text-emerald-600 dark:text-emerald-400",
     path: "M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z",
   },
   info: {
@@ -22,7 +22,7 @@ function Toaster() {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-center gap-2 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:items-end"
+      className="pointer-events-none fixed inset-x-4 top-20 z-50 flex flex-col items-center gap-2 sm:inset-x-auto sm:right-6 sm:items-end"
     >
       {toasts.map((toast) => {
         const style = STYLES[toast.type] ?? STYLES.info;
@@ -30,7 +30,7 @@ function Toaster() {
           <div
             key={toast.id}
             role="status"
-            className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl bg-white py-3 pr-3 pl-3 text-sm text-slate-800 shadow-lg ring-1 ring-slate-200 transition-all duration-200 starting:translate-y-2 starting:opacity-0 sm:w-80"
+            className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl bg-surface py-3 pr-3 pl-3 text-sm text-slate-800 shadow-lg ring-1 ring-slate-200 transition-all duration-200 starting:-translate-y-2 starting:opacity-0 sm:w-80"
           >
             <span className={`flex size-7 shrink-0 items-center justify-center rounded-full ${style.icon}`}>
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-4">

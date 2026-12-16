@@ -6,6 +6,7 @@ import Sidebar from "./components/Sidebar";
 import Logo from "./components/Logo";
 import { applyEdit, formatCurrency } from "./utils/calculations";
 import { showToast } from "./utils/toast";
+import { toggleTheme } from "./utils/theme";
 
 function App() {
   const [form, setForm] = useState({
@@ -74,17 +75,11 @@ function App() {
 
   const totalBilled = invoices.reduce((sum, inv) => sum + inv.total, 0);
 
-  const focusNewInvoice = () => {
-    const qty = document.getElementById("form-qty");
-    qty.scrollIntoView({ behavior: "smooth", block: "center" });
-    qty.focus({ preventScroll: true });
-  };
-
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 antialiased">
       <input id="sidebar-toggle" type="checkbox" aria-label="Toggle sidebar" className="peer sr-only" />
 
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 sm:px-5">
+      <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-surface px-4 sm:px-5">
         <div className="flex items-center gap-3">
           <label
             htmlFor="sidebar-toggle"
@@ -106,14 +101,17 @@ function App() {
           </div>
           <button
             type="button"
-            onClick={focusNewInvoice}
-            aria-label="New invoice"
-            className="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-indigo-600 px-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none"
+            onClick={toggleTheme}
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 active:bg-slate-200 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none"
           >
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-4">
-              <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-5 dark:hidden">
+              <path d="M10 2a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 2ZM10 15a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 15ZM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM15.657 5.404a.75.75 0 1 0-1.06-1.06l-1.061 1.06a.75.75 0 0 0 1.06 1.06l1.06-1.06ZM6.464 14.596a.75.75 0 1 0-1.06-1.06l-1.06 1.06a.75.75 0 0 0 1.06 1.06l1.06-1.06ZM18 10a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 18 10ZM5 10a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 5 10ZM14.596 15.657a.75.75 0 0 0 1.06-1.06l-1.06-1.061a.75.75 0 1 0-1.06 1.06l1.06 1.06ZM5.404 6.464a.75.75 0 0 0 1.06-1.06l-1.06-1.06a.75.75 0 1 0-1.061 1.06l1.06 1.06Z" />
             </svg>
-            <span className="hidden sm:inline">New invoice</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="hidden size-5 dark:block">
+              <path fillRule="evenodd" d="M7.455 2.004a.75.75 0 0 1 .26.77 7 7 0 0 0 9.958 7.967.75.75 0 0 1 1.067.853A8.5 8.5 0 1 1 6.647 1.921a.75.75 0 0 1 .808.083Z" clipRule="evenodd" />
+            </svg>
           </button>
         </div>
       </header>
@@ -122,13 +120,13 @@ function App() {
       <label
         htmlFor="sidebar-toggle"
         aria-hidden="true"
-        className="fixed inset-x-0 top-16 bottom-0 z-20 hidden bg-slate-900/30 peer-checked:block lg:peer-checked:hidden"
+        className="fixed inset-x-0 top-16 bottom-0 z-20 hidden bg-black/40 peer-checked:block lg:peer-checked:hidden"
       />
 
       <div className="transition-[padding] duration-200 ease-out lg:pl-64 lg:peer-checked:pl-0">
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="mb-6">
-            <p className="text-xs font-semibold tracking-wider text-indigo-600 uppercase">Billing</p>
+            <p className="text-xs font-semibold tracking-wider text-indigo-600 uppercase dark:text-indigo-400">Billing</p>
             <h1 className="mt-1 text-3xl font-bold text-slate-900">Invoices</h1>
             <p className="mt-1.5 text-sm text-slate-600">Create, edit and keep track of your invoices.</p>
           </div>

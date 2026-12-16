@@ -12,7 +12,7 @@ const CELL_STYLES = {
   qty: "font-medium text-slate-900",
   price: "font-medium text-slate-900",
   discountPercent: "text-slate-500",
-  discount: "font-medium text-emerald-600",
+  discount: "font-medium text-emerald-600 dark:text-emerald-400",
   taxPercent: "text-slate-500",
   tax: "font-medium text-amber-600",
   total: "font-display font-bold text-indigo-700",
@@ -28,7 +28,7 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
   };
 
   return (
-    <section className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+    <section className="overflow-hidden rounded-2xl bg-surface shadow-sm ring-1 ring-slate-200">
       <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
         <div>
           <h2 className="text-lg font-bold text-slate-900">Invoices</h2>
@@ -105,7 +105,7 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
                             disabled={editingRow.qty <= 0}
                             aria-label="Save changes"
                             title={editingRow.qty <= 0 ? "Quantity must be more than 0" : "Save"}
-                            className={`${iconButton} bg-emerald-600 text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300`}
+                            className={`${iconButton} bg-emerald-600 text-white hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-300`}
                           >
                             <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                               <path
@@ -120,7 +120,7 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
                             onClick={onCancel}
                             aria-label="Cancel editing"
                             title="Cancel"
-                            className={`${iconButton} bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100`}
+                            className={`${iconButton} bg-surface text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100`}
                           >
                             <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                               <path d="M5.7 4.3a1 1 0 0 0-1.4 1.4L8.6 10l-4.3 4.3a1 1 0 1 0 1.4 1.4l4.3-4.3 4.3 4.3a1 1 0 0 0 1.4-1.4L11.4 10l4.3-4.3a1 1 0 0 0-1.4-1.4L10 8.6 5.7 4.3Z" />
@@ -150,7 +150,7 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
                           onClick={() => onStartEdit(inv)}
                           aria-label={`Edit invoice ${index + 1}`}
                           title="Edit"
-                          className={`${iconButton} text-slate-500 hover:bg-indigo-50 hover:text-indigo-600`}
+                          className={`${iconButton} text-slate-500 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:text-indigo-300`}
                         >
                           <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                             <path d="M13.6 3.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8l-8.7 8.7a1 1 0 0 1-.5.3l-3.3.8a.5.5 0 0 1-.6-.6l.8-3.3a1 1 0 0 1 .3-.5l8.8-8.6Z" />

@@ -28,7 +28,7 @@ function NumberField({
         {label}
       </label>
       <div
-        className={`flex items-center rounded-lg bg-white ring-1 transition-shadow duration-150 focus-within:ring-2 ${ring} ${compact ? "h-9" : "h-10"}`}
+        className={`flex items-center rounded-lg bg-surface ring-1 transition-shadow duration-150 focus-within:ring-2 ${ring} ${compact ? "h-9" : "h-10"}`}
       >
         {prefix && <span className="pl-3 text-sm text-slate-400 select-none">{prefix}</span>}
         <input

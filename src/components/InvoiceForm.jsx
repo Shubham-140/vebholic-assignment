@@ -31,7 +31,7 @@ function InvoiceForm({ form, onFieldChange, onSubmit }) {
   return (
     <form
       onSubmit={onSubmit}
-      className="mb-6 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200"
+      className="mb-6 overflow-hidden rounded-2xl bg-surface shadow-sm ring-1 ring-slate-200"
     >
       <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
         <h2 className="text-lg font-bold text-slate-900">New invoice</h2>
@@ -43,7 +43,7 @@ function InvoiceForm({ form, onFieldChange, onSubmit }) {
       <div className="grid lg:grid-cols-[1fr_300px]">
         <div className="grid gap-px bg-slate-100 sm:grid-cols-3">
           {FIELD_GROUPS.map((group) => (
-            <fieldset key={group.title} className="bg-white px-5 py-5 sm:px-6">
+            <fieldset key={group.title} className="bg-surface px-5 py-5 sm:px-6">
               <legend className="sr-only">{group.title}</legend>
               <p className={`flex items-center gap-2 font-display text-sm font-bold ${TONES[group.tone].title}`}>
                 <span aria-hidden="true" className={`size-2 rounded-full ${TONES[group.tone].dot}`} />
@@ -65,7 +65,7 @@ function InvoiceForm({ form, onFieldChange, onSubmit }) {
             </div>
             <div className="flex justify-between">
               <dt>Discount</dt>
-              <dd className="font-medium text-emerald-600 tabular-nums">− {formatCurrency(form.discount)}</dd>
+              <dd className="font-medium text-emerald-600 tabular-nums dark:text-emerald-400">− {formatCurrency(form.discount)}</dd>
             </div>
             <div className="flex justify-between">
               <dt>Tax</dt>
