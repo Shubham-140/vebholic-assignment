@@ -128,8 +128,9 @@ function App() {
       <div className="transition-[padding] duration-200 ease-out lg:pl-64 lg:peer-checked:pl-0">
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="mb-6">
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Invoices</h1>
-            <p className="mt-1 text-sm text-slate-500">Create, edit and keep track of your invoices.</p>
+            <p className="text-xs font-semibold tracking-wider text-indigo-600 uppercase">Billing</p>
+            <h1 className="mt-1 text-3xl font-bold text-slate-900">Invoices</h1>
+            <p className="mt-1.5 text-sm text-slate-600">Create, edit and keep track of your invoices.</p>
           </div>
 
           <InvoiceForm form={form} onFieldChange={updateFormField} onSubmit={handleSubmit} />

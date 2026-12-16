@@ -23,7 +23,7 @@ function NumberField({
     <div className="min-w-0">
       <label
         htmlFor={id}
-        className={hideLabel ? "sr-only" : "mb-1.5 block text-xs font-medium text-slate-500"}
+        className={hideLabel ? "sr-only" : "mb-1.5 block text-xs font-medium text-slate-600"}
       >
         {label}
       </label>

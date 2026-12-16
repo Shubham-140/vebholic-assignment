@@ -2,6 +2,12 @@ import NumberField from "./NumberField";
 import { formatCurrency } from "../utils/calculations";
 import { FIELD_GROUPS, getField } from "../utils/fields";
 
+const TONES = {
+  indigo: { dot: "bg-indigo-500", title: "text-indigo-700" },
+  emerald: { dot: "bg-emerald-500", title: "text-emerald-700" },
+  amber: { dot: "bg-amber-500", title: "text-amber-700" },
+};
+
 function InvoiceForm({ form, onFieldChange, onSubmit }) {
   const qtyInvalid = form.qty <= 0;
 
@@ -28,8 +34,8 @@ function InvoiceForm({ form, onFieldChange, onSubmit }) {
       className="mb-6 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200"
     >
       <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
-        <h2 className="text-base font-semibold text-slate-900">New invoice</h2>
-        <p className="mt-0.5 text-sm text-slate-500">
+        <h2 className="text-lg font-bold text-slate-900">New invoice</h2>
+        <p className="mt-0.5 text-sm text-slate-600">
           Every field is editable. Related values update as you type.
         </p>
       </div>
@@ -39,8 +45,11 @@ function InvoiceForm({ form, onFieldChange, onSubmit }) {
           {FIELD_GROUPS.map((group) => (
             <fieldset key={group.title} className="bg-white px-5 py-5 sm:px-6">
               <legend className="sr-only">{group.title}</legend>
-              <p className="text-sm font-semibold text-slate-800">{group.title}</p>
-              <p className="mb-4 text-xs text-slate-400">{group.hint}</p>
+              <p className={`flex items-center gap-2 font-display text-sm font-bold ${TONES[group.tone].title}`}>
+                <span aria-hidden="true" className={`size-2 rounded-full ${TONES[group.tone].dot}`} />
+                {group.title}
+              </p>
+              <p className="mb-4 text-xs text-slate-500">{group.hint}</p>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-1 xl:grid-cols-2">
                 {group.keys.map((key) => renderField(key))}
               </div>
@@ -49,18 +58,18 @@ function InvoiceForm({ form, onFieldChange, onSubmit }) {
         </div>
 
         <div className="flex flex-col gap-4 border-t border-slate-100 bg-slate-50/70 px-5 py-5 sm:px-6 lg:border-t-0 lg:border-l">
-          <dl className="space-y-2 text-sm text-slate-500">
+          <dl className="space-y-2 text-sm text-slate-600">
             <div className="flex justify-between">
               <dt>Subtotal</dt>
-              <dd className="tabular-nums">{formatCurrency(form.qty * form.price)}</dd>
+              <dd className="font-medium text-slate-900 tabular-nums">{formatCurrency(form.qty * form.price)}</dd>
             </div>
             <div className="flex justify-between">
               <dt>Discount</dt>
-              <dd className="tabular-nums text-emerald-600">− {formatCurrency(form.discount)}</dd>
+              <dd className="font-medium text-emerald-600 tabular-nums">− {formatCurrency(form.discount)}</dd>
             </div>
             <div className="flex justify-between">
               <dt>Tax</dt>
-              <dd className="tabular-nums">+ {formatCurrency(form.tax)}</dd>
+              <dd className="font-medium text-amber-600 tabular-nums">+ {formatCurrency(form.tax)}</dd>
             </div>
           </dl>
 

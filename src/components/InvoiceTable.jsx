@@ -8,6 +8,16 @@ const formatValue = (field, value) => {
   return round2(value);
 };
 
+const CELL_STYLES = {
+  qty: "font-medium text-slate-900",
+  price: "font-medium text-slate-900",
+  discountPercent: "text-slate-500",
+  discount: "font-medium text-emerald-600",
+  taxPercent: "text-slate-500",
+  tax: "font-medium text-amber-600",
+  total: "font-display font-bold text-indigo-700",
+};
+
 const iconButton =
   "inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500";
 
@@ -21,8 +31,8 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
     <section className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
       <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">Invoices</h2>
-          <p className="mt-0.5 text-sm text-slate-500">
+          <h2 className="text-lg font-bold text-slate-900">Invoices</h2>
+          <p className="mt-0.5 text-sm text-slate-600">
             Edit a row, then press Enter to save or Esc to cancel.
           </p>
         </div>
@@ -38,7 +48,7 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
               <path fillRule="evenodd" d="M4.5 2A1.5 1.5 0 0 0 3 3.5v13A1.5 1.5 0 0 0 4.5 18h11a1.5 1.5 0 0 0 1.5-1.5V7.621a1.5 1.5 0 0 0-.44-1.06l-4.12-4.122A1.5 1.5 0 0 0 11.378 2H4.5Zm2.25 8.5a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5Zm0 3a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5Z" clipRule="evenodd" />
             </svg>
           </div>
-          <p className="text-sm font-semibold text-slate-800">No invoices yet</p>
+          <p className="font-display text-base font-bold text-slate-900">No invoices yet</p>
           <p className="mt-1 text-sm text-slate-500">
             Fill in the form above and click Add invoice. Your invoices will show up here.
           </p>
@@ -47,14 +57,14 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500">
-                <th className="w-12 px-4 py-3 text-left font-medium">#</th>
+              <tr className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th className="w-12 px-4 py-3 text-left">#</th>
                 {FIELDS.map((field) => (
-                  <th key={field.key} className="whitespace-nowrap px-4 py-3 text-right font-medium">
+                  <th key={field.key} className="whitespace-nowrap px-4 py-3 text-right">
                     {field.label}
                   </th>
                 ))}
-                <th className="w-28 px-4 py-3 text-right font-medium">
+                <th className="w-28 px-4 py-3 text-right">
                   <span className="sr-only">Actions</span>
                 </th>
               </tr>
@@ -128,13 +138,7 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
                     {FIELDS.map((field) => (
                       <td
                         key={field.key}
-                        className={`whitespace-nowrap px-4 py-3.5 text-right tabular-nums ${
-                          field.key === "total"
-                            ? "font-semibold text-slate-900"
-                            : field.key === "discount"
-                              ? "text-emerald-600"
-                              : "text-slate-700"
-                        }`}
+                        className={`whitespace-nowrap px-4 py-3.5 text-right tabular-nums ${CELL_STYLES[field.key]}`}
                       >
                         {formatValue(field, inv[field.key])}
                       </td>

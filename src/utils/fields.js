@@ -9,9 +9,9 @@ export const FIELDS = [
 ];
 
 export const FIELD_GROUPS = [
-  { title: "Item", hint: "Quantity and unit price", keys: ["qty", "price"] },
-  { title: "Discount", hint: "Edit the % or the amount", keys: ["discountPercent", "discount"] },
-  { title: "Tax", hint: "Applied after discount", keys: ["taxPercent", "tax"] },
+  { title: "Item", hint: "Quantity and unit price", tone: "indigo", keys: ["qty", "price"] },
+  { title: "Discount", hint: "Edit the % or the amount", tone: "emerald", keys: ["discountPercent", "discount"] },
+  { title: "Tax", hint: "Applied after discount", tone: "amber", keys: ["taxPercent", "tax"] },
 ];
 
 export const getField = (key) => FIELDS.find((field) => field.key === key);
