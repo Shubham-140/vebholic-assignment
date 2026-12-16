@@ -10,7 +10,15 @@ function NumberField({
   compact = false,
   hideLabel = false,
   emphasis = false,
+  invalid = false,
+  autoFocus = false,
 }) {
+  const ring = invalid
+    ? "ring-rose-300 focus-within:ring-rose-500"
+    : emphasis
+      ? "ring-indigo-200 focus-within:ring-indigo-500"
+      : "ring-slate-200 hover:ring-slate-300 focus-within:ring-indigo-500";
+
   return (
     <div className="min-w-0">
       <label
@@ -20,9 +28,7 @@ function NumberField({
         {label}
       </label>
       <div
-        className={`flex items-center rounded-lg bg-white ring-1 transition-shadow duration-150 focus-within:ring-2 focus-within:ring-indigo-500 ${
-          emphasis ? "ring-indigo-200" : "ring-slate-200 hover:ring-slate-300"
-        } ${compact ? "h-9" : "h-10"}`}
+        className={`flex items-center rounded-lg bg-white ring-1 transition-shadow duration-150 focus-within:ring-2 ${ring} ${compact ? "h-9" : "h-10"}`}
       >
         {prefix && <span className="pl-3 text-sm text-slate-400 select-none">{prefix}</span>}
         <input
@@ -31,6 +37,8 @@ function NumberField({
           inputMode="decimal"
           min="0"
           step="any"
+          autoFocus={autoFocus}
+          aria-invalid={invalid || undefined}
           value={round2(value)}
           onChange={(e) => onChange(e.target.value)}
           onFocus={(e) => e.target.select()}

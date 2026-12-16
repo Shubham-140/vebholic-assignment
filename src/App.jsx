@@ -24,10 +24,7 @@ function App() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (form.qty <= 0) {
-      window.alert("Quantity must be greater than 0 to create an invoice.");
-      return;
-    }
+    if (form.qty <= 0) return;
 
     const newInvoice = { id: Date.now(), ...form };
     setInvoices([newInvoice, ...invoices]);
@@ -54,6 +51,11 @@ function App() {
     if (!editingRow) return;
     setInvoices(invoices.map((inv) => (inv.id === editingRow.id ? editingRow : inv)));
     setEditingRow(null);
+  };
+
+  const deleteInvoice = (id) => {
+    setInvoices(invoices.filter((inv) => inv.id !== id));
+    if (editingRow && editingRow.id === id) setEditingRow(null);
   };
 
   const handleEditField = (field, value) => {
@@ -95,6 +97,7 @@ function App() {
           onEditField={handleEditField}
           onSave={saveEdit}
           onCancel={cancelEdit}
+          onDelete={deleteInvoice}
         />
       </main>
     </div>

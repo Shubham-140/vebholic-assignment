@@ -3,6 +3,8 @@ import { formatCurrency } from "../utils/calculations";
 import { FIELD_GROUPS, getField } from "../utils/fields";
 
 function InvoiceForm({ form, onFieldChange, onSubmit }) {
+  const qtyInvalid = form.qty <= 0;
+
   const renderField = (key, extraProps = {}) => {
     const field = getField(key);
     return (
@@ -13,6 +15,7 @@ function InvoiceForm({ form, onFieldChange, onSubmit }) {
         prefix={field.prefix}
         suffix={field.suffix}
         value={form[key]}
+        invalid={key === "qty" && qtyInvalid}
         onChange={(value) => onFieldChange(key, value)}
         {...extraProps}
       />
@@ -63,15 +66,22 @@ function InvoiceForm({ form, onFieldChange, onSubmit }) {
 
           {renderField("total", { emphasis: true })}
 
-          <button
-            type="submit"
-            className="mt-auto flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98]"
-          >
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-4">
-              <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
-            </svg>
-            Add invoice
-          </button>
+          <div className="mt-auto space-y-2">
+            <button
+              type="submit"
+              disabled={qtyInvalid}
+              aria-describedby={qtyInvalid ? "form-hint" : undefined}
+              className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none disabled:active:scale-100"
+            >
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-4">
+                <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
+              </svg>
+              Add invoice
+            </button>
+            <p id="form-hint" aria-live="polite" className="min-h-4 text-center text-xs text-rose-600">
+              {qtyInvalid && "Quantity must be more than 0 to add an invoice."}
+            </p>
+          </div>
         </div>
       </div>
     </form>
