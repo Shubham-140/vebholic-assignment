@@ -2,6 +2,8 @@ import { useState } from "react";
 import InvoiceForm from "./components/InvoiceForm";
 import InvoiceTable from "./components/InvoiceTable";
 import Toaster from "./components/Toaster";
+import Sidebar from "./components/Sidebar";
+import Logo from "./components/Logo";
 import { applyEdit, formatCurrency } from "./utils/calculations";
 import { showToast } from "./utils/toast";
 
@@ -72,41 +74,77 @@ function App() {
 
   const totalBilled = invoices.reduce((sum, inv) => sum + inv.total, 0);
 
+  const focusNewInvoice = () => {
+    const qty = document.getElementById("form-qty");
+    qty.scrollIntoView({ behavior: "smooth", block: "center" });
+    qty.focus({ preventScroll: true });
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 antialiased">
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-5">
-                <path fillRule="evenodd" d="M4.5 2A1.5 1.5 0 0 0 3 3.5v13A1.5 1.5 0 0 0 4.5 18h11a1.5 1.5 0 0 0 1.5-1.5V7.621a1.5 1.5 0 0 0-.44-1.06l-4.12-4.122A1.5 1.5 0 0 0 11.378 2H4.5Zm2.25 8.5a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5Zm0 3a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5Z" clipRule="evenodd" />
-              </svg>
-            </div>
-            <div>
-              <h1 className="text-base font-semibold leading-tight">Invoicer</h1>
-              <p className="text-xs text-slate-500">Create and manage invoices</p>
-            </div>
+      <input id="sidebar-toggle" type="checkbox" aria-label="Toggle sidebar" className="peer sr-only" />
+
+      <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 sm:px-5">
+        <div className="flex items-center gap-3">
+          <label
+            htmlFor="sidebar-toggle"
+            aria-hidden="true"
+            title="Toggle sidebar"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 active:bg-slate-200 [.peer:focus-visible~header_&]:ring-2 [.peer:focus-visible~header_&]:ring-indigo-500"
+          >
+            <svg viewBox="0 0 20 20" fill="currentColor" className="size-5">
+              <path fillRule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75Zm0 5.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Zm0 5.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z" clipRule="evenodd" />
+            </svg>
+          </label>
+          <Logo />
+        </div>
+
+        <div className="flex items-center gap-4">
+          <div className="hidden text-right min-[400px]:block lg:hidden">
+            <p className="text-[11px] text-slate-500">Total billed</p>
+            <p className="text-sm font-semibold tabular-nums">{formatCurrency(totalBilled)}</p>
           </div>
-          <div className="text-right">
-            <p className="text-xs text-slate-500">Total billed</p>
-            <p className="text-lg font-semibold tabular-nums">{formatCurrency(totalBilled)}</p>
-          </div>
+          <button
+            type="button"
+            onClick={focusNewInvoice}
+            aria-label="New invoice"
+            className="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-indigo-600 px-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-4">
+              <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
+            </svg>
+            <span className="hidden sm:inline">New invoice</span>
+          </button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <InvoiceForm form={form} onFieldChange={updateFormField} onSubmit={handleSubmit} />
+      <Sidebar invoiceCount={invoices.length} totalBilled={totalBilled} />
+      <label
+        htmlFor="sidebar-toggle"
+        aria-hidden="true"
+        className="fixed inset-x-0 top-16 bottom-0 z-20 hidden bg-slate-900/30 peer-checked:block lg:peer-checked:hidden"
+      />
 
-        <InvoiceTable
-          invoices={invoices}
-          editingRow={editingRow}
-          onStartEdit={startEdit}
-          onEditField={handleEditField}
-          onSave={saveEdit}
-          onCancel={cancelEdit}
-          onDelete={deleteInvoice}
-        />
-      </main>
+      <div className="transition-[padding] duration-200 ease-out lg:pl-64 lg:peer-checked:pl-0">
+        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <div className="mb-6">
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Invoices</h1>
+            <p className="mt-1 text-sm text-slate-500">Create, edit and keep track of your invoices.</p>
+          </div>
+
+          <InvoiceForm form={form} onFieldChange={updateFormField} onSubmit={handleSubmit} />
+
+          <InvoiceTable
+            invoices={invoices}
+            editingRow={editingRow}
+            onStartEdit={startEdit}
+            onEditField={handleEditField}
+            onSave={saveEdit}
+            onCancel={cancelEdit}
+            onDelete={deleteInvoice}
+          />
+        </main>
+      </div>
 
       <Toaster />
     </div>
