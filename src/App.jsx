@@ -4,7 +4,7 @@ import InvoiceTable from "./components/InvoiceTable";
 import Toaster from "./components/Toaster";
 import Sidebar from "./components/Sidebar";
 import Logo from "./components/Logo";
-import { applyEdit, formatCurrency } from "./utils/calculations";
+import { applyEdit, formatCompactCurrency, formatCurrency } from "./utils/calculations";
 import { showToast } from "./utils/toast";
 import { toggleTheme } from "./utils/theme";
 
@@ -97,7 +97,7 @@ function App() {
         <div className="flex items-center gap-4">
           <div className="hidden text-right min-[400px]:block lg:hidden">
             <p className="text-[11px] text-slate-500">Total billed</p>
-            <p className="text-sm font-semibold tabular-nums">{formatCurrency(totalBilled)}</p>
+            <p className="text-sm font-semibold tabular-nums">{formatCompactCurrency(totalBilled)}</p>
           </div>
           <button
             type="button"

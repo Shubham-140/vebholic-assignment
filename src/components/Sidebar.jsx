@@ -1,4 +1,4 @@
-import { formatCurrency } from "../utils/calculations";
+import { formatCompactCurrency, formatCurrency } from "../utils/calculations";
 
 const SHORTCUTS = [
   { keys: "Enter", action: "Save row" },
@@ -41,7 +41,9 @@ function Sidebar({ invoiceCount, totalBilled }) {
 
       <div className="mt-auto rounded-xl bg-indigo-600 p-4 text-white shadow-sm">
         <p className="text-xs font-medium text-white/80">Total billed</p>
-        <p className="mt-1 text-xl font-semibold tracking-tight tabular-nums">{formatCurrency(totalBilled)}</p>
+        <p title={formatCurrency(totalBilled)} className="mt-1 truncate text-xl font-semibold tracking-tight tabular-nums">
+          {formatCompactCurrency(totalBilled)}
+        </p>
         <p className="mt-1 text-xs text-white/70">
           Across {invoiceCount} {invoiceCount === 1 ? "invoice" : "invoices"}
         </p>

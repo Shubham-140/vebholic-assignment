@@ -18,10 +18,18 @@ export function computeTotal(qty, price, discountPercent, taxPercent) {
 }
 
 const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+
+export const MAX_QTY = 10000;
+export const MAX_PRICE = 10000000;
 export const round2 = (n) => Number(n.toFixed(2));
 
 const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
 export const formatCurrency = (n) => currency.format(round2(n));
+
+const CRORE = 10000000;
+const croreNumber = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const formatCompactCurrency = (n) =>
+    n >= CRORE ? `₹${croreNumber.format(n / CRORE)} Cr` : formatCurrency(n);
 
 function buildInvoice(invoice, qty, price, discountPercent, taxPercent) {
     return {
@@ -40,8 +48,8 @@ export function applyEdit(invoice, field, value) {
     const numValue = value === "" ? 0 : Number(value);
     if (isNaN(numValue)) return invoice;
 
-    let qty = clamp(invoice.qty, 0, Infinity);
-    let price = clamp(invoice.price, 0, Infinity);
+    let qty = clamp(invoice.qty, 0, MAX_QTY);
+    let price = clamp(invoice.price, 0, MAX_PRICE);
     let discountPercent = clamp(invoice.discountPercent, 0, 100);
     let taxPercent = clamp(invoice.taxPercent, 0, 100);
 
@@ -49,9 +57,9 @@ export function applyEdit(invoice, field, value) {
     const afterDiscount = subtotal - (subtotal * discountPercent) / 100;
 
     if (field === "qty") {
-        qty = clamp(numValue, 0, Infinity);
+        qty = clamp(numValue, 0, MAX_QTY);
     } else if (field === "price") {
-        price = clamp(numValue, 0, Infinity);
+        price = clamp(numValue, 0, MAX_PRICE);
     } else if (field === "discountPercent") {
         discountPercent = clamp(numValue, 0, 100);
     } else if (field === "taxPercent") {
@@ -67,6 +75,9 @@ export function applyEdit(invoice, field, value) {
         const multiplier = qty * (1 - discountPercent / 100) * (1 + taxPercent / 100);
         if (multiplier > 0) {
             price = targetTotal / multiplier;
+            if (price > MAX_PRICE) {
+                return buildInvoice(invoice, qty, MAX_PRICE, discountPercent, taxPercent);
+            }
             return { ...buildInvoice(invoice, qty, price, discountPercent, taxPercent), total: targetTotal };
         }
     }
