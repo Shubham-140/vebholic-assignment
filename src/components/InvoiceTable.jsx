@@ -55,7 +55,7 @@ function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, 
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
