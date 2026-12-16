@@ -23,7 +23,8 @@ const iconButton =
 
 function InvoiceTable({ invoices, editingRow, onStartEdit, onEditField, onSave, onCancel, onDelete }) {
   const handleEditKeyDown = (e) => {
-    if (e.key === "Enter" && editingRow.qty > 0) onSave();
+    const fromInput = e.target.tagName === "INPUT";
+    if (e.key === "Enter" && fromInput && editingRow.qty > 0) onSave();
     if (e.key === "Escape") onCancel();
   };
 
